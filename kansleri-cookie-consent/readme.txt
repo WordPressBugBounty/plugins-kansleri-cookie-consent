@@ -2,7 +2,7 @@
 Contributors: tapiokansleri
 Tags: cookie consent, gdpr, google consent mode, cookie banner, privacy
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.8.13
 Requires PHP: 7.4
 License: GPLv2 or later
