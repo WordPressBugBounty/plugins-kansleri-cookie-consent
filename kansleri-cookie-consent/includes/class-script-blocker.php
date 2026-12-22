@@ -197,6 +197,25 @@ class KNCC_Script_Blocker {
     add_action('template_redirect', array($this, 'start_output_buffer'), 0);
     add_filter('autoptimize_filter_js_exclude', array($this, 'autoptimize_js_exclusions'));
     add_filter('litespeed_optm_js_defer_exc', array($this, 'litespeed_js_exclusions'));
+
+    // Speed plugins that merge or rebuild scripts, so that ours stay held back. All of these are the
+    // other plugin's own filters: without that plugin they never run. WP Rocket has its own class.
+    // Jetpack Boost, Page Optimize:
+    add_filter('js_do_concat', array($this, 'keep_blocked_script_out_of_bundle'), 999, 2);
+    // WP-Optimize:
+    add_filter('wp-optimize-minify-default-exclusions', array($this, 'wp_optimize_exclusions'));
+    add_filter('wp-optimize-minify-blacklist', array($this, 'wp_optimize_async_exclusions'));
+    // W3 Total Cache:
+    add_filter('w3tc_minify_js_do_tag_minification', array($this, 'w3tc_keep_blocked_script'), 999, 2);
+    // SiteGround Speed Optimizer:
+    add_filter('sgo_javascript_combine_excluded_external_paths', array($this, 'siteground_exclude_paths'));
+    add_filter('sgo_javascript_combine_excluded_internal_paths', array($this, 'siteground_exclude_paths'));
+    add_filter('sgo_javascript_combine_excluded_inline_content', array($this, 'siteground_exclude_inline'));
+    add_filter('sgo_javascript_combine_exclude', array($this, 'siteground_exclude_handles'));
+    add_filter('sgo_js_minify_exclude', array($this, 'siteground_exclude_handles'));
+    // Autoptimize and WP Rocket read the page before our HTML pass:
+    add_filter('autoptimize_filter_html_before_minify', array($this, 'block_before_optimizer'), 1);
+    add_filter('rocket_buffer', array($this, 'block_before_optimizer'), 1);
   }
 
   /**
@@ -211,7 +230,7 @@ class KNCC_Script_Blocker {
     if (!is_array($exclusions)) {
       $exclusions = array();
     }
-    foreach (array('kansleri-cookie-consent', 'knccConfig', 'knccGuard', 'kncc-consent', 'wp-consent-api', 'googlesitekit-consent-mode', 'google_gtagjs-js-consent-mode') as $pattern) {
+    foreach (array('kansleri-cookie-consent', 'knccConfig', 'knccGuard', 'kncc-consent', 'wp-consent-api', 'googlesitekit-consent-mode', 'google_gtagjs-js-consent-mode', 'knccOrderStub', 'var wc_order_attribution') as $pattern) {
       if (!in_array($pattern, $exclusions, true)) {
         $exclusions[] = $pattern;
       }
@@ -261,6 +280,306 @@ class KNCC_Script_Blocker {
     }
     $existing = array_filter(array_map('trim', explode(',', (string) $exclude)));
     return implode(',', array_unique(array_merge($existing, $patterns)));
+  }
+
+  /**
+   * Addresses (without the scheme) of the script files held back on this page so far, for speed
+   * plugins that read the finished HTML and ignore type="text/plain" on a script with a src.
+   */
+  private static $held_addresses = array();
+
+  /**
+   * Collect the addresses of held-back script markup. An address written inside the code of a
+   * held-back inline script counts too, because those plugins find it as well.
+   */
+  private static function remember_held_addresses($html) {
+    // Only a complete value: code such as '<script src="https://' + host has no usable address.
+    if (!preg_match_all('/<script\b[^>]*?[\s"\']src\s*=\s*(?:(["\'])\s*([^"\'>\s]+)\s*\1|([^"\'>\s]+)(?=[\s>]))/i', (string) $html, $matches, PREG_SET_ORDER)) {
+      return;
+    }
+    foreach ($matches as $m) {
+      $src = isset($m[3]) ? $m[3] : $m[2];
+      if (stripos($src, 'data:') === 0) {
+        continue;
+      }
+      $src = (string) preg_replace('#^(?:https?:)?//#i', '', $src);
+      // Speed plugins drop ?ver= before they compare. The query stays when ".js" is only there:
+      // "example.com/" alone would match every script of the site.
+      $path = (string) strtok($src, '?#');
+      $address = stripos((string) strstr($path, '/'), '.js') !== false ? $path : $src;
+      if (strlen($address) >= 4 && strpos($address, '/') !== false) {
+        self::$held_addresses[$address] = $address;
+      }
+    }
+  }
+
+  /**
+   * @return string[] See $held_addresses.
+   */
+  public static function get_held_addresses() {
+    return array_values(self::$held_addresses);
+  }
+
+  /**
+   * Fragments of this plugin's own inline code, and of the order attribution settings, that must
+   * run where they are printed.
+   *
+   * @return string[]
+   */
+  public static function get_own_inline_fragments() {
+    return array('knccGuard', 'knccConfig', 'knccOrderStub', 'var wc_order_attribution');
+  }
+
+  /**
+   * The category an enqueued script will be held back for: the decision maybe_block_script() will
+   * make on the printed address, asked before the address is printed. Remembered for the request,
+   * because speed plugins ask for the same scripts several times.
+   *
+   * @param string       $handle
+   * @param object|false $script The registered script, if there is one.
+   * @return string Empty when the script is not held back.
+   */
+  private static function get_held_category($handle, $script) {
+    static $known = array();
+    $src = is_object($script) && is_string($script->src) ? $script->src : '';
+    $key = $handle . ' ' . $src;
+    if (isset($known[$key])) {
+      return $known[$key];
+    }
+
+    if ($src !== '') {
+      // As in WP_Scripts::do_item().
+      $scripts = wp_scripts();
+      if (!preg_match('#^(?:https?:)?//#', $src) && !($scripts->content_url && strpos($src, $scripts->content_url) === 0)) {
+        $src = $scripts->base_url . $src;
+      }
+      $src = apply_filters('script_loader_src', $src, $handle); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter.
+      $src = is_string($src) ? $src : '';
+    }
+
+    $category = self::get_handle_category((string) $handle, $src);
+    $held = $category && $category !== 'necessary' ? $category : '';
+    if (!$category && $src !== '') {
+      // A rule copied from the page source can end in ?ver=, which is not in the address yet.
+      foreach (self::get_url_rules() as $rule) {
+        $pattern = (string) preg_replace('/[?&]+ver=.*$/i', '', $rule['pattern']);
+        if ($rule['category'] !== 'necessary' && strlen($pattern) >= 4 && stripos($src, $pattern) !== false) {
+          $held = $rule['category'];
+          break;
+        }
+      }
+    }
+    $known[$key] = $held;
+    return $held;
+  }
+
+  /**
+   * The enqueued scripts and what they depend on. Everything registered would be far more:
+   * WordPress alone registers over 200 scripts.
+   *
+   * @return array Handle => registered script.
+   */
+  private static function get_enqueued_scripts() {
+    $registered = wp_scripts()->registered;
+    $handles = wp_scripts()->queue;
+    $found = array();
+    while ($handles) {
+      $handle = array_pop($handles);
+      if (isset($registered[$handle]) && !isset($found[$handle])) {
+        $found[$handle] = $registered[$handle];
+        $handles = array_merge($handles, (array) $registered[$handle]->deps);
+      }
+    }
+    return $found;
+  }
+
+  /**
+   * Jetpack Boost's "Concatenate JS", and Page Optimize before 0.6.1, merge enqueued scripts
+   * whatever script_loader_tag would make of them. A script kept out of the merged file is printed
+   * by WordPress, and maybe_block_script() then holds it back as usual.
+   *
+   * @param bool|mixed $do_concat Whether the script may be merged.
+   * @param string     $handle    Script handle.
+   * @return bool|mixed False for a held-back script, otherwise the value as it came: the filter
+   *                    also runs for scripts that must not be merged, so never a plain true.
+   */
+  public function keep_blocked_script_out_of_bundle($do_concat, $handle = '') {
+    if (!$do_concat || !is_string($handle) || $handle === '') {
+      return $do_concat;
+    }
+    return self::get_held_category($handle, wp_scripts()->query($handle, 'registered')) ? false : $do_concat;
+  }
+
+  /**
+   * W3 Total Cache's Minify (auto mode) rebuilds every script tag it takes and drops its type. It
+   * reads the page after both of our passes, so the tags to leave alone carry our attribute.
+   *
+   * @param bool|mixed $do_minify  Whether W3 Total Cache may take the script.
+   * @param string     $script_tag The complete script element.
+   * @return bool|mixed
+   */
+  public function w3tc_keep_blocked_script($do_minify, $script_tag = '') {
+    if ($do_minify && is_string($script_tag) && preg_match('/^\s*<script\b[^>]*\sdata-kncc-category\s*=/i', $script_tag)) {
+      return false;
+    }
+    return $do_minify;
+  }
+
+  /**
+   * SiteGround Speed Optimizer's JavaScript combination also reads the page after our passes. It
+   * compares plain parts of the address. Its filter for script ids is not used: when every script
+   * of a page is excluded by id, Speed Optimizer 7.8.7 ends in a fatal error on PHP 8.
+   *
+   * @param string[]|mixed $paths
+   * @return string[]
+   */
+  public function siteground_exclude_paths($paths) {
+    return array_merge(is_array($paths) ? $paths : array(), self::get_held_addresses());
+  }
+
+  /**
+   * @param string[]|mixed $fragments
+   * @return string[]
+   */
+  public function siteground_exclude_inline($fragments) {
+    return array_merge(is_array($fragments) ? $fragments : array(), self::get_own_inline_fragments());
+  }
+
+  /**
+   * Script handles, for two more lists of Speed Optimizer: its minification gives a local file a new
+   * address before script_loader_tag, after which a "Block by address" rule no longer matches it,
+   * and versions before 7.8.0 can leave a local file out of the combination only by handle.
+   *
+   * @param string[]|mixed $handles
+   * @return string[]
+   */
+  public function siteground_exclude_handles($handles) {
+    $handles = is_array($handles) ? $handles : array();
+    foreach (self::get_enqueued_scripts() as $handle => $script) {
+      if (is_string($script->src) && $script->src !== '' && self::get_held_category($handle, $script)) {
+        $handles[] = (string) $handle;
+      }
+    }
+    return $handles;
+  }
+
+  /**
+   * WP-Optimize merges enqueued scripts, and rebuilds local ones that are not *.min.js, before
+   * script_loader_tag. It leaves alone the addresses in this list.
+   *
+   * @param string[]|mixed $exclusions Parts of script addresses.
+   * @return string[]|mixed
+   */
+  public function wp_optimize_exclusions($exclusions) {
+    // While tags are printed the list only decides about "defer" and inlined stylesheets, which can
+    // stay as they are.
+    if (!is_array($exclusions) || doing_filter('script_loader_tag') || doing_filter('style_loader_tag')) {
+      return $exclusions;
+    }
+    // Our own consent.js too: rebuilt, it carries the knccConfig (Consent Mode, cookie list, status
+    // texts of the policy page) of the page that was open when the file was written.
+    $sources = array(KNCC_PLUGIN_URL . 'assets/consent.js');
+    foreach (self::get_enqueued_scripts() as $handle => $script) {
+      if (is_string($script->src) && $script->src !== '' && (self::get_held_category($handle, $script) || self::has_held_back_inline($handle, $script->extra))) {
+        $sources[] = $script->src;
+      }
+    }
+    return self::add_wp_optimize_addresses($exclusions, $sources);
+  }
+
+  /**
+   * WP-Optimize's "Defer using JS" replaces the whole tag with a loader, whatever its type. Only
+   * this second list stops it. maybe_block_script() has already marked the tag at that point. In
+   * the merge step the same list would change the script order.
+   *
+   * @param string[]|mixed $addresses Parts of script addresses.
+   * @return string[]|mixed
+   */
+  public function wp_optimize_async_exclusions($addresses) {
+    if (!is_array($addresses) || !doing_filter('script_loader_tag')) {
+      return $addresses;
+    }
+    return self::add_wp_optimize_addresses($addresses, array_merge(array(KNCC_PLUGIN_URL . 'assets/consent.js'), self::get_held_addresses()));
+  }
+
+  /**
+   * WP-Optimize cuts an address at "?". What is left must not be the site's own address, which
+   * would match every script: a script printed by example.com/?script=x cannot be kept out here.
+   * It compares some addresses as printed and others with repeated slashes made one.
+   */
+  private static function add_wp_optimize_addresses($addresses, $sources) {
+    $homes = home_url('/') . ' ' . site_url('/');
+    foreach ($sources as $src) {
+      $address = rtrim((string) strtok((string) preg_replace('#^https?:#i', '', $src), '?'), '/*');
+      if (strlen(trim($address, '/')) >= 4 && stripos($homes, $address) === false) {
+        $addresses[] = $address;
+        $single = (string) preg_replace('#(?<!^)/{2,}#', '/', $address);
+        if ($single !== $address) {
+          $addresses[] = $single;
+        }
+      }
+    }
+    return $addresses;
+  }
+
+  /**
+   * WP-Optimize prints a script in its "load asynchronously" list as loadAsync('address', null)
+   * and never asks script_loader_tag. A tracker known only by its handle is found by that address.
+   *
+   * @param string $code Inline code.
+   * @return string[]|null Category and address of a script to hold back.
+   */
+  private static function get_async_loader($code) {
+    static $held = null;
+    if (!defined('WPO_VERSION') || !preg_match('/\bloadAsync\(\s*["\']([^"\']+)["\']/', $code, $m)) {
+      return null;
+    }
+    if ($held === null) {
+      $held = array();
+      foreach (self::get_enqueued_scripts() as $handle => $script) {
+        $category = is_string($script->src) && $script->src !== '' ? self::get_held_category($handle, $script) : '';
+        if ($category) {
+          $held += array_fill_keys(self::add_wp_optimize_addresses(array(), array($script->src)), $category);
+        }
+      }
+    }
+    foreach ($held as $address => $category) {
+      if (stripos($m[1], (string) $address) !== false) {
+        return array($category, $m[1]);
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Whether the inline code attached to an enqueued script (wp_add_inline_script) is code our HTML
+   * pass holds back. WP-Optimize writes that code into the script's file, where the pass cannot
+   * see it.
+   */
+  private static function has_held_back_inline($handle, $extra) {
+    $code = '';
+    foreach (array('before', 'after') as $position) {
+      if (!empty($extra[$position])) {
+        $code .= implode("\n", array_filter((array) $extra[$position], 'is_string')) . "\n";
+      }
+    }
+    if (trim($code) === '' || strpos((string) $handle, 'kncc') === 0 || !self::is_html_blocking_enabled()) {
+      return false;
+    }
+    $category = self::get_category_for_inline($code);
+    return $category && $category !== 'necessary';
+  }
+
+  /**
+   * Autoptimize and WP Rocket read the page before our own HTML pass. They merge scripts or give
+   * them a new address, after which that pass no longer recognises a tracker. Mark the trackers
+   * first; the HTML pass later skips what is already marked.
+   *
+   * @param string|mixed $html The page.
+   * @return string|mixed
+   */
+  public function block_before_optimizer($html) {
+    return self::is_html_page($html) && $this->should_start_buffer() ? self::block_scripts_in_html($html) : $html;
   }
 
   public static function get_blocked_scripts() {
@@ -450,7 +769,15 @@ class KNCC_Script_Blocker {
         // consent.js restores the module type when it re-runs the script.
         $restore = $is_module ? ' data-kncc-type="module"' : '';
 
-        return '<script type="text/plain" data-kncc-category="' . esc_attr($category) . '"' . $restore . $attrs . '>' . $m[2] . '</script>';
+        // WP-Optimize's Delay JS loads all scripts one after another on the first interaction and
+        // waits for each to load. A held-back one never does, and everything after it would be lost.
+        if (defined('WPO_VERSION') && stripos($attrs, 'data-no-delay-js') === false) {
+          $restore .= ' data-no-delay-js';
+        }
+
+        $held = '<script type="text/plain" data-kncc-category="' . esc_attr($category) . '"' . $restore . $attrs . '>' . $m[2] . '</script>';
+        self::remember_held_addresses($held);
+        return $held;
       },
       $tag
     );
@@ -674,20 +1001,45 @@ class KNCC_Script_Blocker {
    * a known handle, a known URL pattern, or a user-configured handle.
    */
   public function maybe_block_script($tag, $handle, $src) {
-    $category = $this->get_handle_category($handle, $src, $tag);
-    if (!$category || $category === 'necessary') {
-      return $tag;
+    $category = self::get_handle_category($handle, $src, $tag);
+    if ($category && $category !== 'necessary') {
+      self::remember_blocked_category($category);
+      $tag = self::apply_block_to_tag($tag, $category);
     }
 
-    self::remember_blocked_category($category);
-    return self::apply_block_to_tag($tag, $category);
+    // Also when the script is not blocked: a speed plugin may still delay it while its settings
+    // object, which we keep out of the delay, is already in the page.
+    if ($handle === 'wc-order-attribution' && is_string($tag) && $tag !== '') {
+      $tag .= self::get_order_attribution_stub();
+    }
+    return $tag;
+  }
+
+  /**
+   * Stand-in for WooCommerce's wc_order_attribution.setOrderTracking() until its script has run,
+   * which is after consent when the script is blocked. The settings object is already in the page,
+   * and other code (WooPayments express checkout, WooCommerce's WP Consent API integration) calls
+   * the function right away. The stand-in only remembers the value: no cookies, no requests. The
+   * real script replaces it and applies the remembered value when it runs.
+   *
+   * @return string
+   */
+  private static function get_order_attribution_stub() {
+    $code = '(function(w){var o=w.wc_order_attribution;'
+      . "if(!o||!o.params||typeof o.setOrderTracking==='function')return;"
+      . 'o.setOrderTracking=function(allow){o.params.allowTracking=allow;};'
+      // Lets consent.js tell the stand-in from the real function; also our delay exclusion string.
+      . 'o.setOrderTracking.knccOrderStub=true;'
+      . '})(window);';
+
+    return wp_get_inline_script_tag($code, array('id' => 'kncc-order-attribution-stub'));
   }
 
   /**
    * Determine the consent category for a given script handle and src. $tag is the printed
    * markup, with the handle's inline scripts.
    */
-  private function get_handle_category($handle, $src, $tag = '') {
+  private static function get_handle_category($handle, $src, $tag = '') {
     // Never this plugin's own scripts, whatever a "Block by address" rule matches.
     if (strpos($handle, 'kncc') === 0) {
       return null;
@@ -817,15 +1169,15 @@ class KNCC_Script_Blocker {
    * conflict.
    */
   public function process_buffered_html($html) {
-    if (!is_string($html) || $html === '') {
-      return $html;
-    }
-
-    if (stripos($html, '<html') === false && stripos($html, '<!DOCTYPE') === false) {
+    if (!self::is_html_page($html)) {
       return $html;
     }
 
     return $this->block_iframes_in_content(self::block_scripts_in_html($html));
+  }
+
+  private static function is_html_page($html) {
+    return is_string($html) && (stripos($html, '<html') !== false || stripos($html, '<!DOCTYPE') !== false);
   }
 
   /**
@@ -858,6 +1210,10 @@ class KNCC_Script_Blocker {
       }
 
       if (self::should_skip_script_tag($tag, $content)) {
+        // Held back already, perhaps in a part of the page that came from a cache.
+        if (preg_match('/^<script\b[^>]*\sdata-kncc-category\s*=/i', $tag)) {
+          self::remember_held_addresses($tag);
+        }
         continue;
       }
 
@@ -865,16 +1221,23 @@ class KNCC_Script_Blocker {
       if (!$category) {
         $category = self::get_category_for_inline($content);
       }
+      $markup = $tag;
+      $loader = !$category && $src === '' ? self::get_async_loader($content) : null;
+      if ($loader) {
+        // An ordinary element, so that after consent it does not need WP-Optimize's function.
+        $category = $loader[0];
+        $markup = '<script src="' . esc_url($loader[1]) . '"></script>'; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- An enqueued script that WP-Optimize printed as inline code.
+      }
 
       if (!$category || $category === 'necessary') {
         continue;
       }
 
       self::remember_blocked_category($category);
-      $blocked = self::apply_block_to_tag($tag, $category);
+      $blocked = self::apply_block_to_tag($markup, $category);
       // A widget script shows its content where it sits, so the placeholder goes right after it.
       // consent.js removes the placeholder when the category is granted.
-      if ($blocked !== $tag && self::wants_placeholder($src, $content)) {
+      if ($blocked !== $markup && self::wants_placeholder($src, $content)) {
         $blocked .= self::get_placeholder_html($category, '', 'kncc-script-placeholder');
       }
       $html = substr_replace($html, $blocked, $position, strlen($tag));

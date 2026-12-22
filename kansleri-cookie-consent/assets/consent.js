@@ -328,6 +328,30 @@
     return String(cats || '').split(' ').some(function (cat) { return cat && !!consent[cat]; });
   }
 
+  /**
+   * WooCommerce's order attribution script can run only once per page, because it defines a custom
+   * element, and running Sourcebuster again would replace the data it has already read. After
+   * Reject → Accept, switch the loaded scripts back on instead of running them again. The current
+   * allowTracking value is used: the shop's own setting, or the visitor's choice when the WP
+   * Consent API is active.
+   */
+  function resumeOrderAttribution(el) {
+    var isAttribution = el.id === 'wc-order-attribution-js';
+    if (!isAttribution && !(el.id === 'sourcebuster-js-js' && window.sbjs)) return false;
+
+    var api = window.wc_order_attribution;
+    if (!api || !api.params || typeof api.setOrderTracking !== 'function') return false;
+    // The stand-in printed by the plugin: the real script has not run for these settings yet.
+    if (api.setOrderTracking.knccOrderStub) return false;
+    if (!window.customElements || !window.customElements.get('wc-order-attribution-inputs')) return false;
+
+    if (isAttribution) {
+      // An error here must not keep the other scripts from being released.
+      try { api.setOrderTracking(api.params.allowTracking); } catch (e) {}
+    }
+    return true;
+  }
+
   function activateBlockedScripts(consent) {
     // Keep the text/plain source in the DOM and mark it loaded. Removing it made
     // Reject → Accept impossible without a full page reload (nothing left to run).
@@ -336,6 +360,11 @@
       var cat = el.getAttribute('data-kncc-category');
       if (!isAnyGranted(consent, cat)) return;
       if (el.getAttribute('data-kncc-loaded') === '1') return;
+
+      if (resumeOrderAttribution(el)) {
+        el.setAttribute('data-kncc-loaded', '1');
+        return;
+      }
 
       var newScript = document.createElement('script');
       // Copy every attribute except type and id: trackers such as Plausible (data-domain)
@@ -348,6 +377,12 @@
       });
       newScript.type = el.getAttribute('data-kncc-type') === 'module' ? 'module' : 'text/javascript';
       newScript.setAttribute('data-kncc-injected', '1');
+
+      // Added scripts run in whatever order they arrive. WooCommerce's attribution script needs
+      // Sourcebuster first, or the order gets no source, so these two keep their page order.
+      if (el.id === 'sourcebuster-js-js' || el.id === 'wc-order-attribution-js') {
+        newScript.async = false;
+      }
 
       if (!el.src) {
         newScript.textContent = el.textContent;

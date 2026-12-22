@@ -3,7 +3,7 @@ Contributors: tapiokansleri
 Tags: cookie consent, gdpr, google consent mode, cookie banner, privacy
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.8.13
+Stable tag: 1.8.15
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -111,6 +111,17 @@ All plugin options (`kncc_settings`, `kncc_cookies`, `kncc_consent_stats`, `kncc
 9. Blocked YouTube embed showing the video thumbnail with an "Accept marketing cookies" button before consent
 
 == Changelog ==
+
+= 1.8.15 =
+* Fixed: When a speed plugin merged or rebuilt the site's JavaScript files, scripts that wait for consent could end up in the new file and run before the visitor had made a choice. This concerned SiteGround Speed Optimizer, W3 Total Cache, WP-Optimize, Jetpack Boost and WP Rocket, and with some addresses added under Block by address also Autoptimize. The blocked scripts are now kept out of the merged files, and everything else is still merged. Clear your page cache after the update, because pages cached earlier still use the old files
+* Fixed: With WP-Optimize's minification on, a changed Consent Mode setting or cookie list could be ignored, and the consent status on the cookie policy page could show old texts or another language's texts, because WP-Optimize saved them in its own file
+* Fixed: With WP-Optimize's Delay JS on, one blocked script could stop the scripts after it from loading, including the banner. A blocked script in WP-Optimize's list of scripts to load asynchronously now also waits for consent
+* Note: If you use W3 Total Cache in manual minify mode, you choose the merged files yourself. Leave tracking scripts out of those groups
+
+= 1.8.14 =
+* Fixed: On WooCommerce shops that use WooPayments, the browser console showed the error "setOrderTracking is not a function" until the visitor accepted marketing cookies, and the express checkout buttons (Apple Pay, Google Pay) could fail to start. WooCommerce's order attribution still waits for marketing consent as before. If your site uses a page cache, clear it after the update
+* Fixed: When a visitor accepted, rejected and accepted marketing cookies again on the same page, WooCommerce's order attribution script ran twice and caused an error
+* Fixed: WooCommerce orders could be left without a source when the order attribution scripts finished loading in the wrong order after consent
 
 = 1.8.13 =
 * New: Translations for the other official languages of the EU and EEA countries: Bulgarian, Croatian, Czech, Danish, Estonian, Greek, Hungarian, Icelandic, Irish, Latvian, Lithuanian, Maltese, Norwegian (Bokmål, also used for Nynorsk), Polish, Portuguese, Romanian, Slovak, Slovenian and Swedish. With the languages from 1.8.12 the plugin now speaks every official language of the EU and EEA. Regional variants (for example Brazilian Portuguese and Norwegian Nynorsk) use the same translation unless WordPress.org has one for the variant

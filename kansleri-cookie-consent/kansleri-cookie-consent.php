@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kansleri Cookie Consent
  * Description: Free, no-ads GDPR cookie consent with script blocking, consent logging, Google Consent Mode v2, and AI-assisted setup. Perfect for personal sites and small businesses.
- * Version: 1.8.13
+ * Version: 1.8.15
  * Author: Kansleri.fi
  * Author URI: https://kansleri.fi
  * License: GPLv2 or later
@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
-define('KNCC_VERSION', '1.8.13');
+define('KNCC_VERSION', '1.8.15');
 // Bump whenever the consent log schema changes so dbDelta runs on upgrade.
 define('KNCC_DB_VERSION', '1.3.0');
 define('KNCC_PLUGIN_DIR', plugin_dir_path(__FILE__));
