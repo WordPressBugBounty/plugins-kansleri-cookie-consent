@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=2; plural=(n != 1);',
   'language' => 'el',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Άνοιγμα προεπισκόπησης μπάνερ',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Ανοίξτε την καρτέλα Cookies, εκτελέστε τη «Σάρωση cookies» και, στη συνέχεια, ελέγξτε και κατηγοριοποιήστε τα άγνωστα cookies.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Ανοίξτε την καρτέλα Ενσωμάτωση και ενεργοποιήστε το Google Consent Mode v2, αν χρησιμοποιείτε GTM/ετικέτες Google.',
+    'Open the link in a new tab' => 'Άνοιγμα του συνδέσμου σε νέα καρτέλα',
     'Or add a link anywhere with the shortcode:' => 'Ή προσθέστε έναν σύνδεσμο οπουδήποτε με τον σύντομο κώδικα:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Απόδοση παραγγελιών: διατηρεί τα δεδομένα παρακολούθησης της πηγής επισκεψιμότητας συμβατά μετά από ενημερώσεις.',
     'Order attribution: links page views within a visit for attribution.' => 'Απόδοση παραγγελιών: συνδέει τις προβολές σελίδων μέσα σε μια επίσκεψη για σκοπούς απόδοσης.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Όταν η επιλογή Γενικά → Στυλ κειμένου και γραμματοσειράς έχει οριστεί σε «Στυλ προσθέτου», οι κανόνες τυπογραφίας χρησιμοποιούν !important. Αλλάξτε σε «Στυλ θέματος» για ευκολότερες παρακάμψεις.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Όταν είναι ενεργό το WPML ή το Polylang, μεταβείτε σε μια δευτερεύουσα γλώσσα από τη γραμμή εργαλείων και επεξεργαστείτε τις ρυθμίσεις στην καρτέλα Γενικά (αποθηκεύονται ανά γλώσσα). Με το WPML String Translation μπορείτε επίσης να μεταφράσετε τις συμβολοσειρές κειμένου διαχείρισης [kncc_settings]* — αυτές χρησιμοποιούνται όταν δεν έχει αποθηκευτεί παράκαμψη ανά γλώσσα. Διαφορετικά, κάθε γλώσσα χρησιμοποιεί τις δικές της προεπιλογές του προσθέτου (αγγλικά, αν η γλώσσα δεν υποστηρίζεται). Τα κείμενα δεν αντιγράφονται ποτέ τυφλά από την προεπιλεγμένη γλώσσα.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Όταν το πρόσθετο WP Consent API είναι ενεργό, το Kansleri συγχρονίζει αυτόματα τις επιλογές του μπάνερ σας με τα wp_consent_functional, wp_consent_statistics, wp_consent_marketing και wp_consent_preferences. Έτσι, πρόσθετα που υποστηρίζουν τη συγκατάθεση, όπως το Google Site Kit, μπορούν να διαβάσουν την επιλογή του επισκέπτη. Οι ετικέτες του μπάνερ (Απαραίτητα, Αναλυτικά) αντιστοιχούν σε αυτά τα τεχνικά ονόματα cookies.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Όταν αυτό είναι απενεργοποιημένο, ο σύνδεσμος ανοίγει στην ίδια καρτέλα. Το παράθυρο στο κέντρο εμφανίζεται τότε στη σελίδα πολιτικής ως αναδυόμενο παράθυρο στη γωνία, ώστε οι επισκέπτες να μπορούν να διαβάσουν τη σελίδα πριν επιλέξουν.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: αποθηκεύει δεδομένα καλαθιού και συνεδρίας.',
     'WooCommerce: stores customer session.' => 'WooCommerce: αποθηκεύει τη συνεδρία του πελάτη.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: cookie ταυτοποίησης για συνδεδεμένους χρήστες.',

@@ -109,6 +109,9 @@ class KNCC_Consent {
     );
 
     $policy_link = '';
+    // One setting for every language: the page the link opens can be in another language than the page it is on.
+    $site_settings = kncc_get_settings();
+    $policy_new_tab = !empty($site_settings['policy_link_new_tab']);
     if (!empty($settings['policy_page_id'])) {
       $policy_page_id = (int) $settings['policy_page_id'];
 
@@ -149,6 +152,12 @@ class KNCC_Consent {
           $policy_link = $url;
         }
       }
+
+      // A link that opens in the same tab brings the visitor here before any choice, and the modal
+      // style would cover the page they came to read.
+      if ($style === 'modal' && !$policy_new_tab && is_page($policy_page_id)) {
+        $style = 'corner';
+      }
     }
     // Only the modal style blocks the rest of the page, so only it may claim
     // aria-modal. Bar and corner banners sit alongside the page content.
@@ -172,7 +181,7 @@ class KNCC_Consent {
           <h2 class="kncc-heading"><?php echo esc_html($settings['heading_text']); ?></h2>
           <p class="kncc-desc"><?php echo esc_html($settings['description_text']); ?>
             <?php if ($policy_link) : ?>
-              <a href="<?php echo esc_url($policy_link); ?>" class="kncc-policy-link" target="_blank"><?php echo esc_html(kncc_text('policy_link_text', $settings)); ?><span class="kncc-sr-only"> (<?php esc_html_e('opens in a new tab', 'kansleri-cookie-consent'); ?>)</span></a>
+              <a href="<?php echo esc_url($policy_link); ?>" class="kncc-policy-link"<?php echo $policy_new_tab ? ' target="_blank"' : ''; ?>><?php echo esc_html(kncc_text('policy_link_text', $settings)); ?><?php if ($policy_new_tab) : ?><span class="kncc-sr-only"> (<?php esc_html_e('opens in a new tab', 'kansleri-cookie-consent'); ?>)</span><?php endif; ?></a>
             <?php endif; ?>
           </p>
 

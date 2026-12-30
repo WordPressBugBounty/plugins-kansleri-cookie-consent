@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=2; plural=(n != 1);',
   'language' => 'pt_PT',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Abrir pré-visualização do banner',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Abra o separador Cookies, clique em Analisar cookies e, depois, reveja e categorize os cookies desconhecidos.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Abra o separador Integração e ative o Google Consent Mode v2 se utilizar o GTM ou as Google tags.',
+    'Open the link in a new tab' => 'Abrir o link num novo separador',
     'Or add a link anywhere with the shortcode:' => 'Ou adicione um link em qualquer lugar com o shortcode:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Atribuição de encomendas: mantém os dados de rastreamento da origem do tráfego compatíveis entre atualizações.',
     'Order attribution: links page views within a visit for attribution.' => 'Atribuição de encomendas: associa as visualizações de página de uma visita para efeitos de atribuição.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Quando Geral → Estilo do texto e tipografia está definido como Estilo do plugin, as regras de tipografia usam !important. Mude para o Estilo do tema para facilitar as substituições.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Quando o WPML ou o Polylang está ativo, mude para um idioma secundário na barra de administração e edite as definições do separador Geral (guardadas por idioma). Com o WPML String Translation, também pode traduzir os textos de administração [kncc_settings]* — estes são usados quando não há nenhuma substituição guardada por idioma. Caso contrário, cada idioma usa as suas próprias predefinições do plugin (inglês, se o idioma não for suportado). Os textos nunca são copiados às cegas do idioma predefinido.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Quando o plugin WP Consent API está ativo, o Kansleri sincroniza automaticamente as escolhas do banner com wp_consent_functional, wp_consent_statistics, wp_consent_marketing e wp_consent_preferences. Assim, os plugins preparados para o consentimento, como o Google Site Kit, conseguem ler a escolha do visitante. Os rótulos do banner (Necessários, Analíticos) correspondem a estes nomes técnicos de cookies.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Quando esta opção está desativada, o link abre no mesmo separador. A janela modal centrada é então apresentada como pop-up de canto na página da política, para que os visitantes possam ler a página antes de escolherem.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: guarda dados do carrinho e da sessão.',
     'WooCommerce: stores customer session.' => 'WooCommerce: guarda a sessão do cliente.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: cookie de autenticação para utilizadores com sessão iniciada.',

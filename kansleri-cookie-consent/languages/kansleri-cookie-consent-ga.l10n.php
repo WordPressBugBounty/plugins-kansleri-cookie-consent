@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : (n>2 && n<7) ? 2 : (n>6 && n<11) ? 3 : 4);',
   'language' => 'ga',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Oscail réamhamharc an mheirge',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Oscail an cluaisín Fianáin, rith “Scan fianáin”, ansin athbhreithnigh agus catagóirigh na fianáin anaithnide.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Oscail an cluaisín Comhtháthú agus cumasaigh Google Consent Mode v2 má úsáideann tú GTM/clibeanna Google.',
+    'Open the link in a new tab' => 'Oscail an nasc i gcluaisín nua',
     'Or add a link anywhere with the shortcode:' => 'Nó cuir nasc áit ar bith leis an ngearrchód:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Order attribution: coinníonn sé sonraí rianaithe faoi fhoinse an tráchta comhoiriúnach ó nuashonrú go nuashonrú.',
     'Order attribution: links page views within a visit for attribution.' => 'Order attribution: nascann sé amhairc leathanaigh laistigh de chuairt le haghaidh sanntha.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Nuair atá Ginearálta → Stíl téacs agus cló socraithe ar Stíl an bhreiseáin, úsáideann na rialacha clóghrafaíochta !important. Athraigh go Stíl an téama chun sáruithe a dhéanamh níos éasca.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Nuair atá WPML nó Polylang gníomhach, athraigh go teanga thánaisteach sa bharra riaracháin agus cuir socruithe an chluaisín Ginearálta in eagar (sábháiltear iad do gach teanga ar leith). Le WPML String Translation, is féidir leat teaghráin téacs riaracháin [kncc_settings]* a aistriú freisin — úsáidtear iad sin nuair nach bhfuil aon sárú sábháilte don teanga. Seachas sin, úsáideann gach teanga a réamhshocruithe breiseáin féin (Béarla mura dtacaítear leis an teanga). Ní chóipeáiltear téacsanna riamh go dall ón teanga réamhshocraithe.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Nuair atá an breiseán WP Consent API gníomhach, sioncrónaíonn Kansleri roghanna an mheirge go huathoibríoch le wp_consent_functional, wp_consent_statistics, wp_consent_marketing agus wp_consent_preferences. Ligeann sé seo do bhreiseáin a thuigeann toiliú, mar shampla Google Site Kit, rogha an chuairteora a léamh. Mapáiltear lipéid an mheirge (Riachtanach, Anailísíocht) chuig na hainmneacha teicniúla fianán seo.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Nuair atá sé seo múchta, osclaíonn an nasc sa chluaisín céanna. Taispeántar an dialóg sa lár ansin mar phreabfhuinneog sa chúinne ar an leathanach beartais, ionas gur féidir le cuairteoirí an leathanach a léamh sula ndéanann siad rogha.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: stórálann sé sonraí an chiseáin agus an tseisiúin.',
     'WooCommerce: stores customer session.' => 'WooCommerce: stórálann sé seisiún an chustaiméara.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: fianán fíordheimhnithe d\'úsáideoirí logáilte isteach.',

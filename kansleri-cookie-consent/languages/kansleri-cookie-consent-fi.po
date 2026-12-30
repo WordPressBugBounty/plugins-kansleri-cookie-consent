@@ -3,10 +3,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kansleri Cookie Consent 1.8.13\n"
+"Project-Id-Version: Kansleri Cookie Consent 1.8.16\n"
 "Report-Msgid-Bugs-To: https://kansleri.fi\n"
-"POT-Creation-Date: 2026-10-30 15:00+0200\n"
-"PO-Revision-Date: 2026-10-30 15:00+0200\n"
+"POT-Creation-Date: 2026-12-30 13:00+0200\n"
+"PO-Revision-Date: 2026-12-30 13:00+0200\n"
 "Last-Translator: Kansleri.fi\n"
 "Language-Team: Finnish\n"
 "Language: fi\n"
@@ -2066,6 +2066,14 @@ msgstr "Crisp: ylläpitää chat-istuntoa ja kävijän tunnistetta."
 #: includes/class-admin.php
 msgid "Cookie policy link text"
 msgstr "Evästekäytäntö-linkin teksti"
+
+#: includes/class-admin.php
+msgid "Open the link in a new tab"
+msgstr "Avaa linkki uuteen välilehteen"
+
+#: includes/class-admin.php
+msgid "When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose."
+msgstr "Kun tämä on pois päältä, linkki avautuu samaan välilehteen. Keskitetty ikkuna näytetään silloin evästekäytäntösivulla kulman ponnahdusikkunana, jotta kävijä voi lukea sivun ennen valintaansa."
 
 #: includes/class-admin.php
 msgid "Cookie settings label"

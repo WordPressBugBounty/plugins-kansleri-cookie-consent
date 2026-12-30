@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);',
   'language' => 'ro_RO',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Deschide previzualizarea bannerului',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Deschide fila Cookie-uri, apasă Scanează cookie-urile, apoi verifică și clasifică cookie-urile necunoscute.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Deschide fila Integrare și activează Google Consent Mode v2 dacă folosești GTM/tag-uri Google.',
+    'Open the link in a new tab' => 'Deschide linkul într-o filă nouă',
     'Or add a link anywhere with the shortcode:' => 'Sau adaugă un link oriunde cu shortcode-ul:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Atribuirea comenzilor: păstrează datele de urmărire a sursei de trafic compatibile între actualizări.',
     'Order attribution: links page views within a visit for attribution.' => 'Atribuirea comenzilor: leagă vizualizările de pagină dintr-o vizită, pentru atribuire.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Când General → Stil text și font este setat la Stilul pluginului, regulile de tipografie folosesc !important. Treci la Stilul temei pentru suprascrieri mai ușoare.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Când WPML sau Polylang este activ, comută la o limbă secundară din bara de administrare și editează setările din fila General (salvate pentru fiecare limbă). Cu WPML String Translation poți traduce și șirurile de text de administrare [kncc_settings]* — acestea sunt folosite când nu este salvată nicio înlocuire pentru limba respectivă. În caz contrar, fiecare limbă folosește propriile valori implicite ale pluginului (engleza, dacă limba nu este acceptată). Textele nu sunt niciodată copiate orbește din limba implicită.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Când pluginul WP Consent API este activ, Kansleri sincronizează automat alegerile din banner cu wp_consent_functional, wp_consent_statistics, wp_consent_marketing și wp_consent_preferences. Astfel, pluginurile care țin cont de consimțământ, precum Google Site Kit, pot citi alegerea vizitatorului. Etichetele din banner (Necesare, Analitice) corespund acestor nume tehnice de cookie-uri.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Când această opțiune este dezactivată, linkul se deschide în aceeași filă. Fereastra modală centrată apare atunci pe pagina politicii ca pop-up în colț, pentru ca vizitatorii să poată citi pagina înainte de a alege.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: stochează datele coșului și ale sesiunii.',
     'WooCommerce: stores customer session.' => 'WooCommerce: stochează sesiunea clientului.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: cookie de autentificare pentru utilizatorii conectați.',

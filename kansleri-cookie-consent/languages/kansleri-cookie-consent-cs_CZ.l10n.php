@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;',
   'language' => 'cs_CZ',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Otevřít náhled banneru',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Otevřete kartu Cookies, spusťte Skenovat cookies a poté zkontrolujte neznámé cookies a zařaďte je do kategorií.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Otevřete kartu Integrace a zapněte Google Consent Mode v2, pokud používáte GTM nebo značky Google.',
+    'Open the link in a new tab' => 'Otevřít odkaz na nové kartě',
     'Or add a link anywhere with the shortcode:' => 'Nebo přidejte odkaz kamkoli pomocí shortcodu:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Order attribution: udržuje data o sledování zdroje návštěvnosti kompatibilní napříč aktualizacemi.',
     'Order attribution: links page views within a visit for attribution.' => 'Order attribution: propojuje zobrazení stránek v rámci jedné návštěvy pro účely atribuce.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Když je v části Obecné → Styl textu a písma nastaven Styl pluginu, typografická pravidla používají !important. Pro snazší přepisování přepněte na Styl šablony.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Pokud je aktivní WPML nebo Polylang, přepněte v horní liště na jiný než výchozí jazyk a upravte nastavení na kartě Obecné (ukládá se pro každý jazyk zvlášť). S WPML String Translation můžete také přeložit administrační řetězce [kncc_settings]* – použijí se, pokud není uložena žádná úprava pro daný jazyk. Jinak každý jazyk používá vlastní výchozí texty pluginu (angličtinu, pokud jazyk není podporován). Texty se nikdy slepě nekopírují z výchozího jazyka.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Pokud je aktivní plugin WP Consent API, Kansleri automaticky synchronizuje volby z banneru do wp_consent_functional, wp_consent_statistics, wp_consent_marketing a wp_consent_preferences. Díky tomu mohou volbu návštěvníka číst pluginy, které souhlas respektují, například Google Site Kit. Popisky v banneru (Nezbytné, Analytické) odpovídají těmto technickým názvům cookies.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Když je tato volba vypnutá, odkaz se otevře na stejné kartě. Modální okno uprostřed se pak na stránce se zásadami zobrazí jako vyskakovací okno v rohu, aby si návštěvníci mohli stránku přečíst, než se rozhodnou.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: ukládá data o košíku a relaci.',
     'WooCommerce: stores customer session.' => 'WooCommerce: ukládá relaci zákazníka.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: soubor cookie pro ověření přihlášených uživatelů.',

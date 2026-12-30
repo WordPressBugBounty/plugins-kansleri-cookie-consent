@@ -323,6 +323,9 @@ class KNCC_Admin {
     </p>
     <form id="kncc-general-form" class="kncc-form">
       <input type="hidden" name="kncc_fields[]" value="show_floating_btn" />
+      <?php if (!$lang) : ?>
+        <input type="hidden" name="kncc_fields[]" value="policy_link_new_tab" />
+      <?php endif; ?>
       <table class="form-table">
         <tr>
           <th scope="row"><label for="kncc-banner-style"><?php esc_html_e('Banner style', 'kansleri-cookie-consent'); ?></label></th>
@@ -412,7 +415,18 @@ class KNCC_Admin {
         </tr>
         <tr>
           <th scope="row"><label for="kncc-policy-link-text"><?php esc_html_e('Cookie policy link text', 'kansleri-cookie-consent'); ?></label></th>
-          <td><input type="text" id="kncc-policy-link-text" name="policy_link_text" value="<?php echo esc_attr($settings['policy_link_text'] ?? ''); ?>" placeholder="<?php echo esc_attr($builtin_texts['policy_link_text']); ?>" class="regular-text" /></td>
+          <td>
+            <input type="text" id="kncc-policy-link-text" name="policy_link_text" value="<?php echo esc_attr($settings['policy_link_text'] ?? ''); ?>" placeholder="<?php echo esc_attr($builtin_texts['policy_link_text']); ?>" class="regular-text" />
+            <?php if (!$lang) : // One setting for every language, so it is edited with the default language only. ?>
+            <p>
+              <label>
+                <input type="checkbox" name="policy_link_new_tab" value="1" <?php checked(!empty($settings['policy_link_new_tab'])); ?> />
+                <?php esc_html_e('Open the link in a new tab', 'kansleri-cookie-consent'); ?>
+              </label>
+            </p>
+            <p class="description"><?php esc_html_e('When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.', 'kansleri-cookie-consent'); ?></p>
+            <?php endif; ?>
+          </td>
         </tr>
         <tr>
           <th scope="row"><label for="kncc-settings-link-text"><?php esc_html_e('Cookie settings label', 'kansleri-cookie-consent'); ?></label></th>
@@ -1695,7 +1709,7 @@ class KNCC_Admin {
     $raw_declared = isset($_POST['kncc_fields']) ? wp_unslash($_POST['kncc_fields']) : array();
     $declared = is_array($raw_declared) ? array_map('sanitize_key', $raw_declared) : array();
 
-    foreach (array('consent_mode', 'consent_mode_advanced', 'show_floating_btn') as $checkbox) {
+    foreach (array('consent_mode', 'consent_mode_advanced', 'show_floating_btn', 'policy_link_new_tab') as $checkbox) {
       if (in_array($checkbox, $declared, true)) {
         $values[$checkbox] = !empty($_POST[$checkbox]);
       }

@@ -134,6 +134,10 @@ class KNCC_WP_Rocket {
       // The order attribution settings and our stand-in for setOrderTracking() must run in place.
       'knccOrderStub',
       'var wc_order_attribution',
+      // Meta pixel for WordPress: the held-back code that starts the pixel needs this file first. It
+      // only defines functions; nothing is sent before fbq exists.
+      'facebook_signal.js',
+      'facebookSignalConfig',
     );
 
     foreach ($patterns as $pattern) {

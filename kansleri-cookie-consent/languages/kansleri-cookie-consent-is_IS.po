@@ -3,10 +3,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kansleri Cookie Consent 1.8.13\n"
+"Project-Id-Version: Kansleri Cookie Consent 1.8.16\n"
 "Report-Msgid-Bugs-To: https://kansleri.fi\n"
-"POT-Creation-Date: 2026-10-30 15:00+0200\n"
-"PO-Revision-Date: 2026-11-03 12:00+0200\n"
+"POT-Creation-Date: 2026-12-30 13:00+0200\n"
+"PO-Revision-Date: 2026-12-30 13:00+0200\n"
 "Last-Translator: Kansleri.fi\n"
 "Language-Team: Icelandic\n"
 "Language: is_IS\n"
@@ -2096,6 +2096,14 @@ msgstr "Crisp: viðheldur spjalllotunni og auðkenni gests."
 #: includes/class-admin.php
 msgid "Cookie policy link text"
 msgstr "Texti tengils á vafrakökustefnu"
+
+#: includes/class-admin.php
+msgid "Open the link in a new tab"
+msgstr "Opna tengilinn í nýjum flipa"
+
+#: includes/class-admin.php
+msgid "When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose."
+msgstr "Þegar slökkt er á þessu opnast tengillinn í sama flipa. Glugginn fyrir miðju birtist þá sem sprettigluggi í horni á stefnusíðunni svo að gestir geti lesið síðuna áður en þeir velja."
 
 #: includes/class-admin.php
 msgid "Cookie settings label"

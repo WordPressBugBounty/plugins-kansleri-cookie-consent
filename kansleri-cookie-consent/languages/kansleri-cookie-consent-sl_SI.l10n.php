@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);',
   'language' => 'sl_SI',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Odpri predogled pasice',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Odprite zavihek Piškotki, kliknite Preglej piškotke, nato preglejte neznane piškotke in jim določite kategorije.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Odprite zavihek Integracija in omogočite Google Consent Mode v2, če uporabljate GTM/oznake Google.',
+    'Open the link in a new tab' => 'Odpri povezavo v novem zavihku',
     'Or add a link anywhere with the shortcode:' => 'Ali pa povezavo kjer koli dodajte s kratko kodo:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Pripisovanje naročil: ohranja združljivost podatkov o sledenju virov prometa med posodobitvami.',
     'Order attribution: links page views within a visit for attribution.' => 'Pripisovanje naročil: povezuje oglede strani v okviru obiska za pripisovanje.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Ko je Splošno → Slog besedila in pisave nastavljeno na slog vtičnika, pravila tipografije uporabljajo !important. Za lažje preglasitve preklopite na slog teme.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Ko je aktiven WPML ali Polylang, v orodni vrstici preklopite na drug jezik in uredite nastavitve na zavihku Splošno (shranijo se ločeno za vsak jezik). Z WPML String Translation lahko prevedete tudi skrbniška besedila [kncc_settings]* – ta se uporabijo, kadar za jezik ni shranjena lastna različica. Sicer vsak jezik uporablja privzeta besedila vtičnika v svojem jeziku (angleščino, če jezik ni podprt). Besedila se nikoli ne kopirajo slepo iz privzetega jezika.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Ko je aktiven vtičnik WP Consent API, Kansleri samodejno sinhronizira izbire iz vaše pasice v wp_consent_functional, wp_consent_statistics, wp_consent_marketing in wp_consent_preferences. Tako lahko vtičniki, ki upoštevajo privolitev, kot je Google Site Kit, preberejo izbiro obiskovalca. Oznake v pasici (Nujni, Analitika) se preslikajo v ta tehnična imena piškotkov.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Ko je to izklopljeno, se povezava odpre v istem zavihku. Okno na sredini se takrat na strani s politiko prikaže kot pojavno okno v kotu, da lahko obiskovalci stran preberejo, preden se odločijo.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: shranjuje podatke o košarici in seji.',
     'WooCommerce: stores customer session.' => 'WooCommerce: shranjuje sejo kupca.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: piškotek za preverjanje pristnosti prijavljenih uporabnikov.',

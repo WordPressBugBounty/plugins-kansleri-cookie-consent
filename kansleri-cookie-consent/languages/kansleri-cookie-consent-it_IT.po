@@ -3,10 +3,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kansleri Cookie Consent 1.8.13\n"
+"Project-Id-Version: Kansleri Cookie Consent 1.8.16\n"
 "Report-Msgid-Bugs-To: https://kansleri.fi\n"
-"POT-Creation-Date: 2026-10-30 15:00+0200\n"
-"PO-Revision-Date: 2026-10-30 15:30+0200\n"
+"POT-Creation-Date: 2026-12-30 13:00+0200\n"
+"PO-Revision-Date: 2026-12-30 13:00+0200\n"
 "Last-Translator: Kansleri.fi\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -2147,6 +2147,14 @@ msgstr "Crisp: mantiene la sessione della chat e l'identità del visitatore."
 #: includes/class-admin.php
 msgid "Cookie policy link text"
 msgstr "Testo del link all'informativa sui cookie"
+
+#: includes/class-admin.php
+msgid "Open the link in a new tab"
+msgstr "Apri il link in una nuova scheda"
+
+#: includes/class-admin.php
+msgid "When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose."
+msgstr "Se l'opzione è disattivata, il link si apre nella stessa scheda. In questo caso, nella pagina dell'informativa la finestra modale centrata viene mostrata come popup nell'angolo, così i visitatori possono leggere la pagina prima di scegliere."
 
 #: includes/class-admin.php
 msgid "Cookie settings label"

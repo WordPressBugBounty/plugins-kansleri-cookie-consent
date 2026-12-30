@@ -352,7 +352,20 @@
     return true;
   }
 
+  // The consent this page last acted on, or '' when no choice had been made (see initPageShow()).
+  var appliedConsent = '';
+
+  // What a consent allows, as a string to compare: per category, whether its scripts are released
+  // and whether the WP Consent API is told so. In cookies of old versions the two can differ.
+  function consentKey(consent) {
+    return ['analytics', 'marketing', 'preferences'].map(function (cat) {
+      return (isAnyGranted(consent, cat) ? '1' : '0') + (isCategoryGranted(consent, cat) ? '1' : '0');
+    }).join(' ');
+  }
+
   function activateBlockedScripts(consent) {
+    appliedConsent = consentKey(consent);
+
     // Keep the text/plain source in the DOM and mark it loaded. Removing it made
     // Reject → Accept impossible without a full page reload (nothing left to run).
     var blocked = document.querySelectorAll('script[type="text/plain"][data-kncc-category]');
@@ -568,7 +581,8 @@
   }
 
   function applyConsent(consent, choice) {
-    setConsent(consent);
+    // Without a choice the consent was read from the cookie, so it is already stored.
+    if (choice) setConsent(consent);
     scheduleWpConsentSync(consent);
     updateConsentMode(consent);
     pushDataLayer(consent);
@@ -639,6 +653,36 @@
     return !!banner && banner.getAttribute('data-kncc-modal') === '1';
   }
 
+  /**
+   * Let a bar or corner banner that is taller than the screen (a phone turned sideways) scroll inside
+   * itself. The modal always can. Not in consent.css for two reasons: scrolling also clips what the site's
+   * own CSS places outside the banner's edges, so it must be on only when needed, and speed plugins that
+   * remove unused CSS would drop a rule that no page needs when they look at it.
+   */
+  function fitBannerToScreen() {
+    if (!isBannerVisible() || isModalBanner()) return;
+
+    var isBar = banner.classList.contains('kncc-banner--bar');
+    var box = isBar ? banner : banner.querySelector('.kncc-inner');
+    if (!box) return;
+
+    // The height with everything showing. What the site's own CSS hides is not counted: its limit stays.
+    var scrolls = banner.classList.contains('kncc-banner--tall');
+    var height = banner.offsetHeight + (scrolls ? box.scrollHeight - box.clientHeight : 0);
+    var tall = height > window.innerHeight - (isBar ? 0 : 16);
+    if (!tall && !scrolls) return;
+
+    banner.classList.toggle('kncc-banner--tall', tall);
+    box.style.overflowY = tall ? 'auto' : '';
+    box.style.maxHeight = '';
+    if (tall) {
+      // The second one leaves out the phone's toolbars. Browsers that do not know it keep the first.
+      ['100vh', '100dvh'].forEach(function (screen) {
+        box.style.maxHeight = isBar ? screen : 'calc(' + screen + ' - 32px)';
+      });
+    }
+  }
+
   function focusableInBanner() {
     if (!banner) return [];
     return Array.prototype.filter.call(banner.querySelectorAll(FOCUSABLE), function (el) {
@@ -686,6 +730,8 @@
         });
       }
 
+      fitBannerToScreen();
+
       // A modal banner traps focus, so it must receive it. A bar or corner banner
       // shown automatically on page load must not steal focus from the document;
       // it only takes focus when the visitor deliberately reopened it.
@@ -731,6 +777,7 @@
     if (!details) return;
     var hidden = details.style.display === 'none';
     details.style.display = hidden ? '' : 'none';
+    fitBannerToScreen();
   }
 
   /* ── Inline iframe accept buttons ── */
@@ -793,8 +840,35 @@
     });
   }
 
+  /**
+   * The browser's Back and Forward buttons can bring a page back exactly as it was left. A choice made in
+   * between, for example on the cookie policy page, is then stored, but this page still shows the banner and
+   * holds its scripts. Apply the stored choice here too, without counting it a second time.
+   */
+  function initPageShow() {
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var consent = getConsent();
+      if (!consent || consentKey(consent) === appliedConsent) return;
+
+      // The other page has already written the wp_consent_* cookies, and wp_set_consent() tells other
+      // plugins on this page only about values that change. WooCommerce's order attribution would then
+      // still think that tracking is not allowed, and delete the order's traffic source.
+      if (wpConsentApiInUse()) {
+        ['functional', 'statistics', 'statistics-anonymous', 'marketing', 'preferences'].forEach(clearStaleWpConsentCookie);
+      }
+
+      clearRejectedCategoryCookies(consent);
+      resetBlockedScriptsForRejected(consent);
+      applyConsent(consent);
+      // isRocket: WP Rocket's delayed JavaScript would otherwise rename a pageshow listener that is added
+      // after the visitor's first touch, and the browser's own event would never arrive. Browsers ignore it.
+    }, { isRocket: true });
+  }
+
   function init() {
     renderPolicyConsentStatus();
+    initPageShow();
 
     var consent = getConsent();
     if (consent) {
@@ -866,6 +940,8 @@
 
       trapTab(e);
     });
+
+    window.addEventListener('resize', fitBannerToScreen);
 
     initIframeAcceptButtons();
 

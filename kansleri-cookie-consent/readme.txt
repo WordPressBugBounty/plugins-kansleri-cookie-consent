@@ -3,7 +3,7 @@ Contributors: tapiokansleri
 Tags: cookie consent, gdpr, google consent mode, cookie banner, privacy
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.8.15
+Stable tag: 1.8.16
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -111,6 +111,12 @@ All plugin options (`kncc_settings`, `kncc_cookies`, `kncc_consent_stats`, `kncc
 9. Blocked YouTube embed showing the video thumbnail with an "Accept marketing cookies" button before consent
 
 == Changelog ==
+
+= 1.8.16 =
+* Fixed: With the Meta pixel for WordPress plugin (5.2.1 and later), the pixel did not start when the visitor accepted marketing cookies, so page views were not sent to Meta. The script that starts the pixel now waits for consent together with the rest of Meta's code. The Meta plugin's helper file facebook_signal.js, which sends nothing by itself, is also left out of WP Rocket's and LiteSpeed Cache's delayed loading, because the pixel cannot start without it. Clear your page cache after the update, because pages cached earlier still have the old code
+* Fixed: When a visitor made a choice on one page and went back with the browser's Back button, the earlier page could still show the banner and hold its scripts until it was reloaded
+* Fixed: On a short screen, such as a phone turned sideways, the bar and the corner popup could grow past the top of the screen when the cookie categories were open, and some buttons could not be reached. The banner now scrolls when it does not fit
+* New: The cookie policy link in the banner can open in the same tab. Turn off "Open the link in a new tab" below the link text on the General tab. A new tab is still the default
 
 = 1.8.15 =
 * Fixed: When a speed plugin merged or rebuilt the site's JavaScript files, scripts that wait for consent could end up in the new file and run before the visitor had made a choice. This concerned SiteGround Speed Optimizer, W3 Total Cache, WP-Optimize, Jetpack Boost and WP Rocket, and with some addresses added under Block by address also Autoptimize. The blocked scripts are now kept out of the merged files, and everything else is still merged. Clear your page cache after the update, because pages cached earlier still use the old files

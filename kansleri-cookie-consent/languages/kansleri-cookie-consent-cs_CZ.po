@@ -3,10 +3,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kansleri Cookie Consent 1.8.13\n"
+"Project-Id-Version: Kansleri Cookie Consent 1.8.16\n"
 "Report-Msgid-Bugs-To: https://kansleri.fi\n"
-"POT-Creation-Date: 2026-10-30 15:00+0200\n"
-"PO-Revision-Date: 2026-11-03 12:00+0200\n"
+"POT-Creation-Date: 2026-12-30 13:00+0200\n"
+"PO-Revision-Date: 2026-12-30 13:00+0200\n"
 "Last-Translator: Kansleri.fi\n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -2087,6 +2087,14 @@ msgstr "Crisp: uchovává relaci chatu a identitu návštěvníka."
 #: includes/class-admin.php
 msgid "Cookie policy link text"
 msgstr "Text odkazu na zásady cookies"
+
+#: includes/class-admin.php
+msgid "Open the link in a new tab"
+msgstr "Otevřít odkaz na nové kartě"
+
+#: includes/class-admin.php
+msgid "When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose."
+msgstr "Když je tato volba vypnutá, odkaz se otevře na stejné kartě. Modální okno uprostřed se pak na stránce se zásadami zobrazí jako vyskakovací okno v rohu, aby si návštěvníci mohli stránku přečíst, než se rozhodnou."
 
 #: includes/class-admin.php
 msgid "Cookie settings label"

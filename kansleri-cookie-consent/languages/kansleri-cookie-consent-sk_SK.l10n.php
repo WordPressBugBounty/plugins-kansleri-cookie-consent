@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;',
   'language' => 'sk_SK',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Otvoriť náhľad bannera',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Otvorte kartu Súbory cookie, spustite Skenovať súbory cookie, potom skontrolujte neznáme súbory cookie a zaraďte ich do kategórií.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Otvorte kartu Integrácia a zapnite Google Consent Mode v2, ak používate GTM alebo značky Google.',
+    'Open the link in a new tab' => 'Otvoriť odkaz na novej karte',
     'Or add a link anywhere with the shortcode:' => 'Alebo pridajte odkaz kdekoľvek pomocou shortcodu:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Order attribution: zachováva kompatibilitu údajov o sledovaní zdroja návštevnosti medzi aktualizáciami.',
     'Order attribution: links page views within a visit for attribution.' => 'Order attribution: prepája zobrazenia stránok v rámci jednej návštevy na účely atribúcie.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Ak je Všeobecné → Štýl textu a písma nastavený na Štýl pluginu, pravidlá typografie používajú !important. Pre jednoduchšie prepisovanie prepnite na Štýl témy.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Ak je aktívny WPML alebo Polylang, na administračnej lište prepnite na iný jazyk než predvolený a upravte nastavenia na karte Všeobecné (ukladajú sa pre každý jazyk osobitne). S WPML String Translation môžete preložiť aj textové reťazce [kncc_settings]* v administrácii – použijú sa, ak nie je uložené žiadne prepísanie pre daný jazyk. Inak každý jazyk používa vlastné predvolené texty pluginu (angličtinu, ak jazyk nie je podporovaný). Texty sa nikdy slepo nekopírujú z predvoleného jazyka.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Keď je aktívny plugin WP Consent API, Kansleri automaticky synchronizuje voľby z bannera do wp_consent_functional, wp_consent_statistics, wp_consent_marketing a wp_consent_preferences. Vďaka tomu môžu pluginy s podporou súhlasu, napríklad Google Site Kit, čítať voľbu návštevníka. Označenia kategórií v banneri (Nevyhnutné, Analytické) zodpovedajú týmto technickým názvom súborov cookie.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Keď je táto možnosť vypnutá, odkaz sa otvorí na tej istej karte. Modálne okno v strede sa potom na stránke so zásadami zobrazí ako vyskakovacie okno v rohu, aby si návštevníci mohli stránku prečítať skôr, než sa rozhodnú.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: ukladá údaje o košíku a relácii.',
     'WooCommerce: stores customer session.' => 'WooCommerce: ukladá reláciu zákazníka.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: autentifikačný súbor cookie pre prihlásených používateľov.',

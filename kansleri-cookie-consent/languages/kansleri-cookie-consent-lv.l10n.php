@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);',
   'language' => 'lv',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Atvērt banera priekšskatījumu',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Atveriet cilni „Sīkdatnes”, palaidiet „Skenēt sīkdatnes”, pēc tam pārskatiet un kategorizējiet nezināmās sīkdatnes.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Atveriet cilni „Integrācija” un iespējojiet Google Consent Mode v2, ja izmantojat GTM/Google tagus.',
+    'Open the link in a new tab' => 'Atvērt saiti jaunā cilnē',
     'Or add a link anywhere with the shortcode:' => 'Saiti var pievienot arī jebkurā vietā ar īskodu:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Pasūtījumu attiecināšana: nodrošina datplūsmas avota izsekošanas datu saderību pēc atjauninājumiem.',
     'Order attribution: links page views within a visit for attribution.' => 'Pasūtījumu attiecināšana: sasaista viena apmeklējuma lapu skatījumus attiecināšanai.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Ja iestatījumā Vispārīgi → Teksta un fonta stils ir izvēlēts spraudņa stils, tipogrāfijas kārtulas izmanto !important. Lai tās būtu vieglāk pārrakstīt, pārslēdzieties uz tēmas stilu.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Ja ir aktīvs WPML vai Polylang, administratora joslā pārslēdzieties uz papildu valodu un rediģējiet cilnes „Vispārīgi” iestatījumus (tie tiek saglabāti katrai valodai atsevišķi). Ar WPML String Translation var tulkot arī [kncc_settings]* administrēšanas teksta virknes – tās tiek izmantotas, ja konkrētajai valodai nav saglabāts savs teksts. Pretējā gadījumā katra valoda izmanto savus spraudņa noklusējuma tekstus (angļu valodā, ja valoda netiek atbalstīta). Teksti nekad netiek akli kopēti no noklusējuma valodas.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Ja ir aktīvs spraudnis WP Consent API, Kansleri automātiski sinhronizē banerī izdarīto izvēli ar wp_consent_functional, wp_consent_statistics, wp_consent_marketing un wp_consent_preferences. Tas ļauj piekrišanu ievērojošiem spraudņiem, piemēram, Google Site Kit, nolasīt apmeklētāja izvēli. Banera nosaukumi (Nepieciešamās, Analītika) atbilst šiem tehniskajiem sīkdatņu nosaukumiem.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Ja šī opcija ir izslēgta, saite atveras tajā pašā cilnē. Dialoglodziņš centrā tad politikas lapā tiek rādīts kā lodziņš stūrī, lai apmeklētāji varētu izlasīt lapu pirms izvēles.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: saglabā groza un sesijas datus.',
     'WooCommerce: stores customer session.' => 'WooCommerce: saglabā klienta sesiju.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: autentifikācijas sīkdatne pieteikušamies lietotājiem.',

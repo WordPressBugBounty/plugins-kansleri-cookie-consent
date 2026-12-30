@@ -3,10 +3,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kansleri Cookie Consent 1.8.13\n"
+"Project-Id-Version: Kansleri Cookie Consent 1.8.16\n"
 "Report-Msgid-Bugs-To: https://kansleri.fi\n"
-"POT-Creation-Date: 2026-10-30 15:00+0200\n"
-"PO-Revision-Date: 2026-11-03 12:00+0200\n"
+"POT-Creation-Date: 2026-12-30 13:00+0200\n"
+"PO-Revision-Date: 2026-12-30 13:00+0200\n"
 "Last-Translator: Kansleri.fi\n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -2167,6 +2167,14 @@ msgstr ""
 #: includes/class-admin.php
 msgid "Cookie policy link text"
 msgstr "Κείμενο συνδέσμου πολιτικής cookies"
+
+#: includes/class-admin.php
+msgid "Open the link in a new tab"
+msgstr "Άνοιγμα του συνδέσμου σε νέα καρτέλα"
+
+#: includes/class-admin.php
+msgid "When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose."
+msgstr "Όταν αυτό είναι απενεργοποιημένο, ο σύνδεσμος ανοίγει στην ίδια καρτέλα. Το παράθυρο στο κέντρο εμφανίζεται τότε στη σελίδα πολιτικής ως αναδυόμενο παράθυρο στη γωνία, ώστε οι επισκέπτες να μπορούν να διαβάσουν τη σελίδα πριν επιλέξουν."
 
 #: includes/class-admin.php
 msgid "Cookie settings label"

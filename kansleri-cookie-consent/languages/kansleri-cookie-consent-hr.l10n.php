@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);',
   'language' => 'hr',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Otvori pregled banera',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Otvorite karticu Kolačići, pokrenite Skeniraj kolačiće, a zatim pregledajte nepoznate kolačiće i razvrstajte ih u kategorije.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Otvorite karticu Integracija i omogućite Google Consent Mode v2 ako koristite GTM/Google tagove.',
+    'Open the link in a new tab' => 'Otvori poveznicu u novoj kartici',
     'Or add a link anywhere with the shortcode:' => 'Ili dodajte poveznicu bilo gdje pomoću kratkog koda:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Order attribution: održava kompatibilnost podataka o praćenju izvora prometa između ažuriranja.',
     'Order attribution: links page views within a visit for attribution.' => 'Order attribution: povezuje prikaze stranica unutar posjete radi atribucije.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Kada je Općenito → Stil teksta i fonta postavljen na Stil dodatka, pravila tipografije koriste !important. Prijeđite na Stil teme radi lakšeg nadjačavanja.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Kad je aktivan WPML ili Polylang, na alatnoj traci prijeđite na sekundarni jezik i uredite postavke kartice Općenito (spremaju se po jeziku). Uz WPML String Translation možete prevesti i tekstove administracije [kncc_settings]* – oni se koriste kad nije spremljena zamjena za pojedini jezik. Inače svaki jezik koristi vlastite zadane tekstove dodatka (engleski ako nije podržan). Tekstovi se nikad slijepo ne kopiraju sa zadanog jezika.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Kada je aktivan dodatak WP Consent API, Kansleri automatski sinkronizira vaše odabire s banera u wp_consent_functional, wp_consent_statistics, wp_consent_marketing i wp_consent_preferences. Tako dodaci koji prepoznaju privolu, poput dodatka Google Site Kit, mogu pročitati odabir posjetitelja. Oznake kategorija na baneru (Nužni, Analitički) odgovaraju tim tehničkim nazivima kolačića.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Kad je ovo isključeno, poveznica se otvara u istoj kartici. Modalni prozor u sredini tada se na stranici s pravilima prikazuje kao skočni prozor u kutu, kako bi posjetitelji mogli pročitati stranicu prije odabira.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: pohranjuje podatke o košarici i sesiji.',
     'WooCommerce: stores customer session.' => 'WooCommerce: pohranjuje sesiju kupca.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: kolačić za autentifikaciju prijavljenih korisnika.',

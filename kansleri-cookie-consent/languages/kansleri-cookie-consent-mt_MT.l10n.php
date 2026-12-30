@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=4; plural=(n==1 ? 0 : n==0 || (n%100>=2 && n%100<=10) ? 1 : (n%100>=11 && n%100<=19) ? 2 : 3);',
   'language' => 'mt_MT',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Iftaħ il-previżjoni tal-banner',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Iftaħ it-tab Cookies, ħaddem Skennja l-Cookies, imbagħad irrevedi u kkategorizza l-cookies mhux magħrufa.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Iftaħ it-tab Integrazzjoni u attiva Google Consent Mode v2 jekk tuża GTM jew it-tags ta\' Google.',
+    'Open the link in a new tab' => 'Iftaħ il-link f\'tab ġdida',
     'Or add a link anywhere with the shortcode:' => 'Jew żid link kullimkien bix-shortcode:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Attribuzzjoni tal-ordnijiet: iżomm id-data tat-traċċar tas-sors tat-traffiku kompatibbli bejn l-aġġornamenti.',
     'Order attribution: links page views within a visit for attribution.' => 'Attribuzzjoni tal-ordnijiet: jgħaqqad il-veduti tal-paġni fl-istess żjara għall-attribuzzjoni.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Meta Ġenerali → Stil tat-test u tat-tipa jkun issettjat fuq Stil tal-plugin, ir-regoli tat-tipografija jużaw !important. Aqleb għal Stil tat-tema biex tibdilhom aktar faċilment.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Meta WPML jew Polylang ikun attiv, aqleb għal lingwa sekondarja fil-bar tal-amministrazzjoni u editja l-issettjar fit-tab Ġenerali (jiġi ssejvjat għal kull lingwa). B\'WPML String Translation, tista\' wkoll tittraduċi l-istrings tat-test tal-amministrazzjoni [kncc_settings]* – dawn jintużaw meta ma jkun issejvjat l-ebda test speċifiku għal dik il-lingwa. Inkella kull lingwa tuża t-testi awtomatiċi tagħha tal-plugin (bl-Ingliż jekk il-lingwa mhix appoġġjata). It-testi qatt ma jiġu kkupjati bl-addoċċ mil-lingwa prinċipali.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Meta l-plugin WP Consent API ikun attiv, Kansleri awtomatikament jissinkronizza l-għażliet tal-banner ma\' wp_consent_functional, wp_consent_statistics, wp_consent_marketing u wp_consent_preferences. Dan jippermetti lil plugins li jirrispettaw il-kunsens, bħal Google Site Kit, jaqraw l-għażla tal-viżitatur. It-tikketti tal-banner (Neċessarji, Analitika) jikkorrispondu għal dawn l-ismijiet tekniċi tal-cookies.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Meta din tkun mitfija, il-link jinfetaħ fl-istess tab. It-tieqa fiċ-ċentru mbagħad tintwera bħala kaxxa fil-kantuniera fil-paġna tal-politika, biex il-viżitaturi jkunu jistgħu jaqraw il-paġna qabel ma jagħżlu.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: jaħżen id-data tal-karrettun u tas-sessjoni.',
     'WooCommerce: stores customer session.' => 'WooCommerce: jaħżen is-sessjoni tal-klijent.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: cookie tal-awtentikazzjoni għall-utenti li daħlu fil-kont.',

@@ -117,6 +117,12 @@ class KNCC_Script_Blocker {
   private static $url_rules = null;
 
   /**
+   * Meta's pixel file. A rule the site owner has for this address also covers the scripts of the
+   * Meta pixel for WordPress plugin that start it.
+   */
+  const META_PIXEL_FILE = 'https://connect.facebook.net/en_US/fbevents.js';
+
+  /**
    * Inline script content patterns mapped to consent categories.
    */
   private static $known_inline_patterns = array(
@@ -133,6 +139,10 @@ class KNCC_Script_Blocker {
     "fbq('init'"      => 'marketing',
     'fbq("init"'      => 'marketing',
     'fbq('            => 'marketing',
+    // Meta pixel for WordPress starts the pixel and queues events in scripts that have no fbq( in them.
+    // Run before the held-back base code, the start finds no fbq and gives up, and the page view is lost.
+    'FacebookSignal.init'       => 'marketing',
+    'FacebookSignal.queueEvent' => 'marketing',
     '_linkedin_data_partner_id' => 'marketing',
     'ttq.load'        => 'marketing',
     'twq('            => 'marketing',
@@ -230,7 +240,7 @@ class KNCC_Script_Blocker {
     if (!is_array($exclusions)) {
       $exclusions = array();
     }
-    foreach (array('kansleri-cookie-consent', 'knccConfig', 'knccGuard', 'kncc-consent', 'wp-consent-api', 'googlesitekit-consent-mode', 'google_gtagjs-js-consent-mode', 'knccOrderStub', 'var wc_order_attribution') as $pattern) {
+    foreach (array('kansleri-cookie-consent', 'knccConfig', 'knccGuard', 'kncc-consent', 'wp-consent-api', 'googlesitekit-consent-mode', 'google_gtagjs-js-consent-mode', 'knccOrderStub', 'var wc_order_attribution', 'facebook_signal.js', 'facebookSignalConfig') as $pattern) {
       if (!in_array($pattern, $exclusions, true)) {
         $exclusions[] = $pattern;
       }
@@ -247,6 +257,11 @@ class KNCC_Script_Blocker {
   public static function get_exclusion_patterns() {
     $patterns = array();
     foreach (array_merge(array_keys(self::$known_url_patterns), array_keys(self::$known_inline_patterns)) as $pattern) {
+      // Left in place without the file it needs, Meta's start script would fail on a site whose owner has
+      // unblocked Meta. When it is held back, Autoptimize already leaves it alone as text/plain.
+      if (strpos($pattern, 'FacebookSignal.') === 0) {
+        continue;
+      }
       if (!self::is_unblocked_google_pattern($pattern)) {
         $patterns[] = $pattern;
       }
@@ -956,6 +971,8 @@ class KNCC_Script_Blocker {
       if (stripos($content, $pattern) !== false && !self::is_unblocked_google_pattern($pattern)) {
         if (in_array($pattern, self::$google_tag_patterns, true)) {
           $category = self::google_tag_category($content);
+        } elseif (strpos($pattern, 'FacebookSignal.') === 0) {
+          $category = self::get_category_for_url(self::META_PIXEL_FILE);
         }
         $found = self::stricter_category($found, $category);
       }

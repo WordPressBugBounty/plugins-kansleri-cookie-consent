@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=2; plural=(n != 1);',
   'language' => 'nl_NL',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Bannervoorbeeld openen',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Open de tab Cookies, voer Cookies scannen uit, en controleer en categoriseer daarna onbekende cookies.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Open de tab Integratie en schakel Google Consent Mode v2 in als je GTM/Google-tags gebruikt.',
+    'Open the link in a new tab' => 'Link openen in een nieuwe tab',
     'Or add a link anywhere with the shortcode:' => 'Of voeg overal een link toe met de shortcode:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Bestelattributie: houdt trackinggegevens over verkeersbronnen compatibel bij updates.',
     'Order attribution: links page views within a visit for attribution.' => 'Bestelattributie: koppelt paginaweergaven binnen een bezoek voor attributie.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Als Algemeen → Tekst- en lettertypestijl op Pluginstijl staat, gebruiken typografieregels !important. Kies Themastijl om ze makkelijker te overschrijven.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Als WPML of Polylang actief is, schakel je in de toolbar over naar een secundaire taal en bewerk je de instellingen op de tab Algemeen (per taal opgeslagen). Met WPML String Translation kun je ook de admin-teksten [kncc_settings]* vertalen — die worden gebruikt als er geen taalspecifieke tekst is opgeslagen. Anders gebruikt elke taal de eigen standaardteksten van de plugin (Engels als de taal niet wordt ondersteund). Teksten worden nooit blind overgenomen uit de standaardtaal.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Als de plugin WP Consent API actief is, synchroniseert Kansleri de keuzes in je banner automatisch naar wp_consent_functional, wp_consent_statistics, wp_consent_marketing en wp_consent_preferences. Zo kunnen plugins die rekening houden met toestemming, zoals Google Site Kit, de keuze van de bezoeker uitlezen. De labels in de banner (Noodzakelijk, Statistieken) zijn gekoppeld aan deze technische cookienamen.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Als dit uitstaat, opent de link in dezelfde tab. Het gecentreerde venster verschijnt dan op de beleidspagina als pop-up in de hoek, zodat bezoekers de pagina kunnen lezen voordat ze kiezen.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: slaat winkelwagen- en sessiegegevens op.',
     'WooCommerce: stores customer session.' => 'WooCommerce: slaat de klantsessie op.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: authenticatiecookie voor ingelogde gebruikers.',

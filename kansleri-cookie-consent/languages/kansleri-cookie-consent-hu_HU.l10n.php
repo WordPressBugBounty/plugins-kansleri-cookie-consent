@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=2; plural=(n != 1);',
   'language' => 'hu_HU',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Banner előnézetének megnyitása',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Nyissa meg a Sütik fület, futtassa a Sütik átvizsgálása funkciót, majd nézze át és kategorizálja az ismeretlen sütiket.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Nyissa meg az Integráció fület, és kapcsolja be a Google Consent Mode v2 funkciót, ha GTM-et vagy Google-címkéket használ.',
+    'Open the link in a new tab' => 'A hivatkozás megnyitása új lapon',
     'Or add a link anywhere with the shortcode:' => 'Vagy adjon hozzá bárhol egy hivatkozást a rövidkóddal:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Rendelés-attribúció: a forgalmi forrást követő adatokat a frissítések során is kompatibilisen megőrzi.',
     'Order attribution: links page views within a visit for attribution.' => 'Rendelés-attribúció: egy látogatáson belül összekapcsolja az oldalmegtekintéseket az attribúcióhoz.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Ha az Általános → Szöveg és betűtípus stílusa beállítása Bővítmény stílusa, a tipográfiai szabályok !important értéket használnak. A könnyebb felülírásért váltson Téma stílusára.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Ha a WPML vagy a Polylang aktív, váltson másodlagos nyelvre az admin sávban, és szerkessze az Általános fül beállításait (nyelvenként mentődnek). A WPML String Translation segítségével a [kncc_settings]* adminisztrációs szövegeket is lefordíthatja – ezeket akkor használja a rendszer, ha nincs mentve nyelvenkénti felülbírálás. Egyébként minden nyelv a bővítmény saját alapértelmezett szövegeit használja (angolt, ha az adott nyelv nem támogatott). A szövegek soha nem másolódnak vakon az alapértelmezett nyelvből.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Ha a WP Consent API bővítmény aktív, a Kansleri automatikusan szinkronizálja a banner döntéseit a következő sütikkel: wp_consent_functional, wp_consent_statistics, wp_consent_marketing és wp_consent_preferences. Így a hozzájárulást figyelembe vevő bővítmények, például a Google Site Kit, kiolvashatják a látogató választását. A banner feliratai (Szükséges, Analitika) ezekhez a technikai sütinevekhez rendelődnek.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Ha ez ki van kapcsolva, a hivatkozás ugyanazon a lapon nyílik meg. A középső párbeszédablak ekkor a szabályzat oldalán a sarokban megjelenő ablakként látható, hogy a látogatók a választás előtt elolvashassák az oldalt.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: a kosár és a munkamenet adatait tárolja.',
     'WooCommerce: stores customer session.' => 'WooCommerce: a vásárlói munkamenetet tárolja.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: hitelesítési süti a bejelentkezett felhasználóknak.',

@@ -3,7 +3,7 @@ return array (
   'domain' => 'kansleri-cookie-consent',
   'plural-forms' => 'nplurals=3; plural=(n%10==1 && (n%100<11 || n%100>19) ? 0 : n%10>=2 && n%10<=9 && (n%100<11 || n%100>19) ? 1 : 2);',
   'language' => 'lt_LT',
-  'project-id-version' => 'Kansleri Cookie Consent 1.8.13',
+  'project-id-version' => 'Kansleri Cookie Consent 1.8.16',
   'x-generator' => 'kncc gen-l10n.php',
   'messages' => 
   array (
@@ -247,6 +247,7 @@ return array (
     'Open banner preview' => 'Atidaryti reklamjuostės peržiūrą',
     'Open the Cookies tab, run Scan Cookies, then review and categorize unknown cookies.' => 'Atidarykite skirtuką „Slapukai“, paleiskite „Nuskaityti slapukus“, tada peržiūrėkite nežinomus slapukus ir priskirkite jiems kategorijas.',
     'Open the Integration tab and enable Google Consent Mode v2 if you use GTM/Google tags.' => 'Atidarykite skirtuką „Integracija“ ir įjunkite Google Consent Mode v2, jei naudojate GTM ar Google žymas.',
+    'Open the link in a new tab' => 'Atidaryti nuorodą naujame skirtuke',
     'Or add a link anywhere with the shortcode:' => 'Arba bet kur pridėkite nuorodą trumpuoju kodu:',
     'Order attribution: keeps traffic-source tracking data compatible across updates.' => 'Užsakymo priskyrimas: išlaiko srauto šaltinio sekimo duomenis suderinamus po atnaujinimų.',
     'Order attribution: links page views within a visit for attribution.' => 'Užsakymo priskyrimas: susieja vieno apsilankymo puslapių peržiūras priskyrimui.',
@@ -391,6 +392,7 @@ return array (
     'When General → Text and font style is set to Plugin style, typography rules use !important. Switch to Theme style for easier overrides.' => 'Kai nustatyme Bendrieji → Teksto ir šrifto stilius pasirinktas įskiepio stilius, tipografijos taisyklėse naudojamas !important. Norėdami lengviau perrašyti stilius, perjunkite į temos stilių.',
     'When WPML or Polylang is active, switch to a secondary language in the admin bar and edit General tab settings (saved per language). With WPML String Translation, you can also translate the [kncc_settings]* admin text strings — those are used when no per-language override is saved. Otherwise each language uses its own plugin defaults (English if unsupported). Texts are never copied blindly from the default language.' => 'Kai aktyvus WPML arba Polylang, administravimo juostoje perjunkite į antrinę kalbą ir redaguokite skirtuko „Bendrieji“ nustatymus (išsaugomi kiekvienai kalbai atskirai). Su WPML String Translation taip pat galite išversti [kncc_settings]* administravimo tekstų eilutes – jos naudojamos, kai kalbai neišsaugotas atskiras tekstas. Kitu atveju kiekviena kalba naudoja savo įskiepio numatytuosius tekstus (anglų kalba, jei kalba nepalaikoma). Tekstai niekada nėra aklai kopijuojami iš numatytosios kalbos.',
     'When the WP Consent API plugin is active, Kansleri automatically syncs your banner choices to wp_consent_functional, wp_consent_statistics, wp_consent_marketing, and wp_consent_preferences. This lets consent-aware plugins such as Google Site Kit read the visitor\'s choice. Banner labels (Necessary, Analytics) map to these technical cookie names.' => 'Kai aktyvus įskiepis WP Consent API, Kansleri automatiškai sinchronizuoja jūsų reklamjuostės pasirinkimus su wp_consent_functional, wp_consent_statistics, wp_consent_marketing ir wp_consent_preferences. Taip sutikimą paisantys įskiepiai, pavyzdžiui, Google Site Kit, gali nuskaityti lankytojo pasirinkimą. Reklamjuostės kategorijų pavadinimai (Būtini, Analitika) susiejami su šiais techniniais slapukų pavadinimais.',
+    'When this is off, the link opens in the same tab. The centered modal is then shown as a corner popup on the policy page, so visitors can read the page before they choose.' => 'Kai tai išjungta, nuoroda atsidaro tame pačiame skirtuke. Modalinis langas centre tuomet politikos puslapyje rodomas kaip iššokantis langas kampe, kad lankytojai galėtų perskaityti puslapį prieš pasirinkdami.',
     'WooCommerce: stores cart and session data.' => 'WooCommerce: saugo krepšelio ir seanso duomenis.',
     'WooCommerce: stores customer session.' => 'WooCommerce: saugo kliento seansą.',
     'WordPress: authentication cookie for logged-in users.' => 'WordPress: prisijungusių naudotojų autentifikavimo slapukas.',
